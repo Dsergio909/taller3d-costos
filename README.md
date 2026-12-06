@@ -6,7 +6,7 @@
 
 Tengo un taller de impresión 3D, con una impresora de resina y una FDM. Cuando alguien me pedía una cotización, el precio salía más de memoria que de cuentas. Por eso armé este método: cuánto cuesta de verdad cada pieza, a qué precio venderla para ganar lo que quiero, y cómo responder una cotización rápido sin equivocarme.
 
-> **Todos los datos de este repo son ficticios.** Es la plantilla pública del método, con un taller inventado: tarifas redondas, catálogo, pedidos y gastos hechos por un script. Los datos reales de mi taller se quedan en mi PC y nunca se suben (ver [Privacidad](#privacidad)).
+> **Todos los datos de este repo son ficticios.** Es la plantilla pública del método, con un taller inventado: tarifas redondas, catálogo, pedidos y gastos hechos por un script. Los datos reales del taller con el que colaboro se quedan en mi PC y nunca se suben (ver [Privacidad](#privacidad)).
 
 ## Qué pregunta responde
 1. ¿Cuánto cuesta de verdad cada pieza, en resina y en FDM? No solo el material: también los insumos, la luz, el desgaste de la máquina, mi tiempo y las placas que salen mal.
@@ -47,7 +47,7 @@ Del tablero con los datos ficticios. El PDF completo está en `powerbi/taller3d-
 | ![Gastos por mes](capturas/03_gastos_por_mes.png) | ![Pedidos por canal](capturas/04_pedidos_por_canal.png) |
 
 ## Qué encontré (en el taller de ejemplo)
-Las cifras son del taller ficticio, pero el método es el que uso con el mío. Todas salen de las consultas de `sql/` y cuadran con el tablero.
+Las cifras son del taller ficticio, pero el método es el que uso en el taller real. Todas salen de las consultas de `sql/` y cuadran con el tablero.
 
 1. **En resina, lo que más cuesta es el trabajo, no la resina.** Si sumo una pieza de cada una del catálogo de resina, la mano de obra es el 40,5 % del costo y el material solo el 27,2 %. Con lo que se vendió de verdad pesa todavía más: 45,7 %. En FDM es al revés: el filamento es el 46,0 % del catálogo y el 43,1 % de lo vendido. Por eso en resina conviene llenar la placa: el tiempo de preparar y lavar se reparte entre más piezas.
 2. **El repuesto a medida casi no deja.** A precio de lista gana 18,6 %, y por TikTok, con la comisión, baja a 8,6 %. Fue el quinto más vendido (64 unidades). Para ganar el 40 % tendría que costar $27.500 por WhatsApp y no $20.000.
@@ -104,7 +104,7 @@ Para usar tus propios datos: copia la carpeta `datos/` como `datos_reales/`, cam
 ## Qué falta
 - El flujo no le contesta solo al cliente: deja el mensaje aprobado listo para copiar. Conectar WhatsApp o Telegram necesita credenciales que no van en un repo público.
 - La demanda del «qué pasa si» la elijo yo con un parámetro. No hay un modelo de cómo cambian las ventas con el precio.
-- El costo de la mano de obra usa una tarifa por hora fija. En mi taller real todavía estoy midiendo cuánto tardo de verdad en lavar, curar y quitar soportes.
+- El costo de la mano de obra usa una tarifa por hora fija. En el taller real todavía estoy midiendo cuánto tardo de verdad en lavar, curar y quitar soportes.
 
 ## Cómo explicarlo en 2 minutos
 «Tengo un taller de impresión 3D y me di cuenta de que cotizaba de memoria. Entonces armé un método para saber cuánto cuesta de verdad cada pieza: el material, pero también los insumos, la luz, el desgaste de la impresora, mi tiempo y las placas que salen mal. La clave es que una placa se reparte entre todas las piezas que caben en ella.
@@ -113,7 +113,7 @@ Con eso hice un tablero en Power BI de cuatro páginas. La que más me sirve es 
 
 Después automaticé las cotizaciones con n8n. Llega el pedido, n8n calcula el precio con la misma fórmula del tablero, una IA local redacta la respuesta y un control revisa que no se invente ninguna cifra. Yo apruebo o corrijo antes de que salga, y todo queda registrado.
 
-Los datos del repo son inventados, porque los de mi taller son privados. Hay pruebas automáticas que fallan si se cuela un dato real, y otras que comprueban que la fórmula dé lo mismo en Python, SQL, Power BI y n8n. El código lo escribió Claude; yo definí cómo funciona el taller, qué había que medir, y revisé cada cifra.»
+Los datos del repo son inventados, porque los del taller real son privados. Hay pruebas automáticas que fallan si se cuela un dato real, y otras que comprueban que la fórmula dé lo mismo en Python, SQL, Power BI y n8n. El código lo escribió Claude; yo definí cómo funciona el taller, qué había que medir, y revisé cada cifra.»
 
 ## Herramientas
 Python (librería estándar), SQLite, Power BI Desktop (Power Query, DAX, formato PBIP), n8n, Ollama (qwen3.5), Docker Compose y GitHub Actions. Hecho con ayuda de Claude Code.
@@ -128,7 +128,7 @@ Código bajo licencia MIT (ver `LICENSE`). Los datos son ficticios y se pueden u
 
 I run a 3D printing workshop with a resin printer and an FDM printer. When someone asked for a quote, the price came from memory rather than calculations. That's why I created this method: how much each piece truly costs, what price to sell it at to earn what I want, and how to respond to a quote quickly without making mistakes.
 
-> **All data in this repo is fictional.** All amounts are in Colombian pesos (COP). It is the public template of the method, with an invented workshop: round prices, catalog, orders, and expenses generated by a script. My real workshop data stays on my PC and is never uploaded (see [Privacy](#privacy)).
+> **All data in this repo is fictional.** All amounts are in Colombian pesos (COP). It is the public template of the method, with an invented workshop: round prices, catalog, orders, and expenses generated by a script. The real workshop's data stays on my PC and is never uploaded (see [Privacy](#privacy)).
 
 ## What question it answers
 1. How much does each piece really cost, in resin and FDM? Not just the material: also supplies, electricity, machine wear, my time, and failed plates.
@@ -169,7 +169,7 @@ From the dashboard with the fictional data. The full PDF is in `powerbi/taller3d
 | ![Monthly expenses](capturas/03_gastos_por_mes.png) | ![Orders per channel](capturas/04_pedidos_por_canal.png) |
 
 ## What I found (in the example workshop)
-The figures are from the fictional workshop, but the method is what I use with mine. All come from `sql/` queries and match the dashboard.
+The figures are from the fictional workshop, but the method is the one I use in the real workshop. All come from `sql/` queries and match the dashboard.
 
 1. **In resin, labor costs more than the resin.** Adding up one of each part in the resin catalog, labor is 40.5% of the cost and materials only 27.2%. Weighted by what actually sold, labor weighs even more: 45.7%. In FDM it's reversed: filament is 46.0% of the catalog and 43.1% of what sold. That's why in resin it makes sense to fill the plate: preparation and washing time is spread across more parts.
 2. **Custom spare parts barely make money.** At list price the margin is 18.6%, and on TikTok, after the commission, it drops to 8.6%. They were the fifth best seller (64 units). To make 40% they would have to sell for COP 27,500 on WhatsApp instead of COP 20,000.
@@ -226,7 +226,7 @@ To use your own data: copy the `datos/` folder as `datos_reales/`, change the va
 ## What's missing
 - The flow does not reply to the customer by itself: it leaves the approved message ready to copy. Connecting WhatsApp or Telegram requires credentials that can't go in a public repo.
 - I choose the "what if" scenarios with a parameter. There is no model showing how sales change with price.
-- Labor cost uses a fixed hourly rate. In my real workshop, I'm still measuring how long it truly takes to wash, cure, and remove supports.
+- Labor cost uses a fixed hourly rate. In the real workshop, I'm still measuring how long it truly takes to wash, cure, and remove supports.
 
 ## How to explain it in 2 minutes
 «I run a 3D printing workshop and realized I was quoting from memory. So I built a method to calculate the true cost of each piece: the material, but also supplies, electricity, printer wear, my time, and failed prints. The key is that a plate's cost is shared among all pieces that fit on it.
@@ -235,7 +235,7 @@ With that, I built a four-page Power BI dashboard. The most useful page is price
 
 I automated the quotes with n8n. When an order arrives, n8n calculates the price using the same formula as the dashboard, a local AI drafts the response, and a control checks that no numbers are fabricated. I approve or correct it before it goes out, and everything is recorded.
 
-The data in this repo is fictional because my workshop's data is private. There are automated tests that fail if real data slips through, and others that verify the formula produces the same result in Python, SQL, Power BI, and n8n. Claude wrote the code; I defined how the workshop works, what needs to be measured, and reviewed every figure.»
+The data in this repo is fictional because the real workshop's data is private. There are automated tests that fail if real data slips through, and others that verify the formula produces the same result in Python, SQL, Power BI, and n8n. Claude wrote the code; I defined how the workshop works, what needs to be measured, and reviewed every figure.»
 
 ## Tools
 Python (standard library), SQLite, Power BI Desktop (Power Query, DAX, PBIP format), n8n, Ollama (qwen3.5), Docker Compose, and GitHub Actions. Built with help from Claude Code.
