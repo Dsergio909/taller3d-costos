@@ -4,11 +4,11 @@
 
 ![Pruebas](https://github.com/Dsergio909/taller3d-costos/actions/workflows/pruebas.yml/badge.svg)
 
-Tengo un taller de impresión 3D, con una impresora de resina y una FDM. Cuando alguien me pedía una cotización, el precio salía más de memoria que de cuentas. Por eso armé este método: cuánto cuesta de verdad cada pieza, a qué precio venderla para ganar lo que quiero, y cómo responder una cotización rápido sin equivocarme.
+Colaboro con un taller de impresión 3D que tiene una impresora de resina y una FDM. Cuando alguien pedía una cotización, el precio salía más de memoria que de cuentas. Por eso armé este método: cuánto cuesta de verdad cada pieza, a qué precio venderla para ganar lo que el taller busca, y cómo responder una cotización rápido sin equivocarme.
 
 > **Todos los datos de este repo son ficticios.** Es la plantilla pública del método, con un taller inventado: tarifas redondas, catálogo, pedidos y gastos hechos por un script. Los datos reales del taller con el que colaboro se quedan en mi PC y nunca se suben (ver [Privacidad](#privacidad)).
 
-## Qué pregunta responde
+## Qué preguntas responde
 1. ¿Cuánto cuesta de verdad cada pieza, en resina y en FDM? No solo el material: también los insumos, la luz, el desgaste de la máquina, mi tiempo y las placas que salen mal.
 2. ¿A qué precio la vendo para ganar el margen que quiero, después de la comisión de cada canal?
 3. ¿Qué pasa con la ganancia si subo o bajo el precio y vendo más o menos?
@@ -49,7 +49,7 @@ Del tablero con los datos ficticios. El PDF completo está en `powerbi/taller3d-
 ## Qué encontré (en el taller de ejemplo)
 Las cifras son del taller ficticio, pero el método es el que uso en el taller real. Todas salen de las consultas de `sql/` y cuadran con el tablero.
 
-1. **En resina, lo que más cuesta es el trabajo, no la resina.** Si sumo una pieza de cada una del catálogo de resina, la mano de obra es el 40,5 % del costo y el material solo el 27,2 %. Con lo que se vendió de verdad pesa todavía más: 45,7 %. En FDM es al revés: el filamento es el 46,0 % del catálogo y el 43,1 % de lo vendido. Por eso en resina conviene llenar la placa: el tiempo de preparar y lavar se reparte entre más piezas.
+1. **En resina, lo que más cuesta es el trabajo, no la resina.** Si sumo una unidad de cada pieza del catálogo de resina, la mano de obra es el 40,5 % del costo y el material solo el 27,2 %. Con lo que se vendió de verdad pesa todavía más: 45,7 %. En FDM es al revés: el filamento es el 46,0 % del catálogo y el 43,1 % de lo vendido. Por eso en resina conviene llenar la placa: el tiempo de preparar y lavar se reparte entre más piezas.
 2. **El repuesto a medida casi no deja.** A precio de lista gana 18,6 %, y por TikTok, con la comisión, baja a 8,6 %. Fue el quinto más vendido (64 unidades). Para ganar el 40 % tendría que costar $27.500 por WhatsApp y no $20.000.
 3. **WhatsApp tiene el margen más bajo, pero es el canal que más deja.** Trae el 42,8 % de las ventas con solo 129 de los 506 pedidos entregados, y su ticket promedio es de $85.133. Además, el 42 % de sus clientes vuelve a comprar por WhatsApp (se cuenta dentro del mismo canal). Su margen es el más bajo (53,1 %) porque ahí se venden las piezas grandes y a medida, no por comisiones.
 4. **Subir el precio 10 % deja más plata aunque se venda 10 % menos.** La ganancia del año pasaría de $14.958.330 a $15.693.866 (+$735.536). Bajar el precio 10 % y vender 20 % más deja casi lo mismo que hoy ($14.974.838), con 20 % más de trabajo.
@@ -85,7 +85,7 @@ python -m unittest discover -s pruebas -t pruebas -v   # las pruebas
 
 Reintentos: la llamada a Ollama y la escritura de archivos se reintentan 3 veces antes de fallar.
 
-**Probado en n8n de verdad** (n8n 2.44.7 con Ollama): `python scripts/probar_flujo_n8n.py` manda 4 pedidos y responde las aprobaciones. Salieron 4 de 4 bien, con el mismo precio de `costeo.py`. Resultado y errores que solo aparecieron corriendo n8n en `docs/prueba_n8n.md`.
+**Probado en n8n de verdad** (n8n 2.44.7 con Ollama): `python scripts/probar_flujo_n8n.py` manda 4 pedidos y responde las aprobaciones. Salieron 4 de 4 bien, con el mismo precio de `costeo.py`. El resultado y los errores que solo aparecieron al correr n8n están en `docs/prueba_n8n.md`.
 
 La IA puede inventar cosas que no son cifras: en una prueba escribió «la miniatura está lista» cuando todavía no estaba impresa. Por eso yo apruebo o corrijo antes de que salga.
 
@@ -99,7 +99,7 @@ La IA puede inventar cosas que no son cifras: en una prueba escribió «la minia
 - Los flujos de n8n no traen credenciales. Si conectas Telegram o correo, la credencial se guarda dentro de n8n, nunca en el repo.
 - Antes de subir algo, en mi PC corro `python scripts/revisar_privacidad.py`: compara `datos_reales/` contra todo lo que se subiría (incluido el `.pbix`) y avisa si aparece una pieza, un cliente o una tarifa real.
 
-Para usar tus propios datos: copia la carpeta `datos/` como `datos_reales/`, cambia los valores y pon `real` en `origen_datos`. Si los editas en Excel, corre `python scripts/revisar_datos.py --datos datos_reales --arreglar`: Excel en español guarda con punto y coma, coma decimal y fechas dd/mm/aaaa, y el script los deja en el formato que esperan el tablero, el SQL y n8n. Antes de cambiarlos, guarda una copia de los originales. También avisa si falta una tarifa, si un margen quedó escrito como 40 en vez de 0,4 o si un pedido tiene un canal que no existe. Después apunta `CarpetaDatos` del tablero a esa carpeta, o corre los scripts con `--datos datos_reales`.
+Para usar tus propios datos: copia la carpeta `datos/` como `datos_reales/`, cambia los valores y pon `real` en `origen_datos`. Si los editas en Excel, corre `python scripts/revisar_datos.py --datos datos_reales --arreglar`: Excel en español guarda con punto y coma, coma decimal y fechas dd/mm/aaaa, y el script los deja en el formato que esperan el tablero, el SQL y n8n. Antes de cambiarlos, el script guarda una copia de los originales. También avisa si falta una tarifa, si un margen quedó escrito como 40 en vez de 0,4 o si un pedido tiene un canal que no existe. Después apunta `CarpetaDatos` del tablero a esa carpeta, o corre los scripts con `--datos datos_reales`.
 
 ## Qué falta
 - El flujo no le contesta solo al cliente: deja el mensaje aprobado listo para copiar. Conectar WhatsApp o Telegram necesita credenciales que no van en un repo público.
@@ -107,7 +107,7 @@ Para usar tus propios datos: copia la carpeta `datos/` como `datos_reales/`, cam
 - El costo de la mano de obra usa una tarifa por hora fija. En el taller real todavía estoy midiendo cuánto tardo de verdad en lavar, curar y quitar soportes.
 
 ## Cómo explicarlo en 2 minutos
-«Tengo un taller de impresión 3D y me di cuenta de que cotizaba de memoria. Entonces armé un método para saber cuánto cuesta de verdad cada pieza: el material, pero también los insumos, la luz, el desgaste de la impresora, mi tiempo y las placas que salen mal. La clave es que una placa se reparte entre todas las piezas que caben en ella.
+«Colaboro con un taller de impresión 3D y me di cuenta de que ahí se cotizaba de memoria. Entonces armé un método para saber cuánto cuesta de verdad cada pieza: el material, pero también los insumos, la luz, el desgaste de la impresora, el tiempo de trabajo y las placas que salen mal. La clave es que una placa se reparte entre todas las piezas que caben en ella.
 
 Con eso hice un tablero en Power BI de cuatro páginas. La que más me sirve es la de precio y margen: muevo el precio y la cantidad y veo qué pasa con la ganancia del año. En el taller de ejemplo, subir el precio 10 % deja más plata aunque se venda 10 % menos.
 
@@ -126,15 +126,15 @@ Código bajo licencia MIT (ver `LICENSE`). Los datos son ficticios y se pueden u
 <a id="english"></a>
 # 3D printing workshop: costs and quotes
 
-I run a 3D printing workshop with a resin printer and an FDM printer. When someone asked for a quote, the price came from memory rather than calculations. That's why I created this method: how much each piece truly costs, what price to sell it at to earn what I want, and how to respond to a quote quickly without making mistakes.
+I work with a 3D printing workshop that has a resin printer and an FDM printer. When someone asked for a quote, the price came from memory rather than calculations. That's why I created this method: how much each piece truly costs, what price to sell it at to earn what the workshop is aiming for, and how to respond to a quote quickly without making mistakes.
 
 > **All data in this repo is fictional.** All amounts are in Colombian pesos (COP). It is the public template of the method, with an invented workshop: round prices, catalog, orders, and expenses generated by a script. The real workshop's data stays on my PC and is never uploaded (see [Privacy](#privacy)).
 
-## What question it answers
+## What questions it answers
 1. How much does each piece really cost, in resin and FDM? Not just the material: also supplies, electricity, machine wear, my time, and failed plates.
 2. At what price do I sell to achieve my desired margin after each channel's commission?
 3. What happens to profit if I raise or lower the price and sell more or less?
-4. Where does the money go each month and which channel brings in the most orders?
+4. Where does the money go each month and which channel brings in the orders that earn the most?
 
 ## What's Inside
 | Part | What it does | Where |
@@ -147,7 +147,7 @@ I run a 3D printing workshop with a resin printer and an FDM printer. When someo
 | Tests | 66 tests that run on GitHub with every change | `pruebas/` · `.github/workflows/pruebas.yml` |
 
 ## How cost is calculated
-A print plate is distributed among the parts that fit on it. In resin, this weighs a lot: a full plate takes almost as long as a single part, because time depends on height.
+A plate's cost is split among the parts that fit on it. In resin, this matters a lot: a full plate takes almost as long as a single part, because time depends on height.
 
 - **Material:** ml of resin (plus what goes into supports) or grams of filament (plus purge when changing color).
 - **Supplies per plate:** alcohol, gloves, paper, and FEP film wear in resin; glue in FDM. These are divided by the parts on the plate.
@@ -229,7 +229,7 @@ To use your own data: copy the `datos/` folder as `datos_reales/`, change the va
 - Labor cost uses a fixed hourly rate. In the real workshop, I'm still measuring how long it truly takes to wash, cure, and remove supports.
 
 ## How to explain it in 2 minutes
-«I run a 3D printing workshop and realized I was quoting from memory. So I built a method to calculate the true cost of each piece: the material, but also supplies, electricity, printer wear, my time, and failed prints. The key is that a plate's cost is shared among all pieces that fit on it.
+«I work with a 3D printing workshop and realized quotes there came from memory. So I built a method to calculate the true cost of each piece: the material, but also supplies, electricity, printer wear, labor time, and failed prints. The key is that a plate's cost is shared among all pieces that fit on it.
 
 With that, I built a four-page Power BI dashboard. The most useful page is price and margin: I adjust the price and quantity to see how it affects the annual profit. In the example workshop, raising the price by 10% makes more profit even if sales drop by 10%.
 
